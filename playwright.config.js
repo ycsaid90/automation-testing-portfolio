@@ -16,8 +16,10 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 1,
-    timeout: 30 * 1000,
-    workers: process.env.CI ? 5 : undefined,
+    // automationexercise.com is a shared public site that rejects traffic when busy: keep load low.
+    timeout: 60 * 1000,
+    expect: {timeout: 10 * 1000},
+    workers: process.env.CI ? 1 : 2,
     reporter: [
         ["html", {open: "always"}],
         ["github"]

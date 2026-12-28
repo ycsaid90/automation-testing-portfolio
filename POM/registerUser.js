@@ -48,7 +48,7 @@ export default class RegisterUser {
 
     async signUpForm() {
         await expect(this.newUserform).toBeVisible();
-        await this.page.getByText('New User Signup!', {exact: true});
+        await expect(this.page.getByText('New User Signup!', {exact: true})).toBeVisible();
         await expect(this.emailInput).toBeVisible();
         await expect(this.nameInput).toBeVisible();
         await expect(this.buttonSignup).toBeVisible();
@@ -68,7 +68,7 @@ export default class RegisterUser {
 
     async completeAccountInformation(name, email, password) {
         await expect(this.formText).toBeVisible();
-        await this.page.getByText('Title', {exact: true});
+        await expect(this.page.getByText('Title', {exact: true})).toBeVisible();
         await expect(this.name).toHaveValue(name);
         await expect(this.email).toHaveValue(email);
         await this.password.fill(password);
@@ -109,8 +109,7 @@ export default class RegisterUser {
     async validateAccountCreated() {
         await expect(this.page).toHaveURL(/.*\/account_created/);
         await expect(this.page).toHaveTitle('Automation Exercise - Account Created');
-        const accountCreated = await this.page.getByText('Account Created').isVisible();
-        expect(accountCreated).toBeTruthy();
+        await expect(this.page.getByTestId('account-created')).toBeVisible();
     }
 
     async clickContinueButton() {
@@ -134,7 +133,7 @@ export default class RegisterUser {
 
     async validateEmailExists() {
         const emailExistsMessage = this.page.getByText('Email Address already exist!', {exact: true})
-        await emailExistsMessage.isVisible();
+        await expect(emailExistsMessage).toBeVisible();
     }
 
 }

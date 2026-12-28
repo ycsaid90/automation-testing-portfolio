@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import {test, expect} from '../../fixtures/base';
 import PageManager from '../../POM/pageManager';
 import RandomData from '../../helpers/randomData';
 import path from 'path';

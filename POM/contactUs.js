@@ -15,6 +15,7 @@ export default class ContactUs {
 
     async gotoContactUs() {
         await this.contactUs.click();
+        await this.page.waitForURL(/.*\/contact_us/);
     }
 
     async getInTouchForm() {
@@ -22,7 +23,6 @@ export default class ContactUs {
     }
 
     async enterContactFormDetails(name, email, subject, message) {
-        await this.contactUs.click();
         await this.name.fill(name);
         await this.email.fill(email);
         await this.subject.fill(subject);
