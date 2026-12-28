@@ -16,6 +16,9 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
     steps:
     - uses: actions/checkout@v5
     - uses: actions/setup-node@v5
@@ -33,3 +36,12 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+    - name: Deploy report to Netlify
+      # Also publish when tests fail. Skipped when there is no HTML report (API runs) or the secrets are missing (e.g. PRs from forks).
+      if: always() && hashFiles('playwright-report/index.html') != '' && env.NETLIFY_AUTH_TOKEN != ''
+      run: >
+        npx --yes netlify-cli deploy
+        --dir=playwright-report
+        --no-build
+        ${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
+        --message="Run #${{ github.run_number }} - ${{ github.sha }}"

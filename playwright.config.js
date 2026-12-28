@@ -1,4 +1,4 @@
-import {defineConfig, devices} from '@playwright/test';
+import {defineConfig} from '@playwright/test';
 import dotenv from 'dotenv';
 
 dotenv.config({quiet: true});
@@ -21,7 +21,7 @@ export default defineConfig({
     expect: {timeout: 10 * 1000},
     workers: process.env.CI ? 1 : 2,
     reporter: [
-        ["html", {open: "always"}],
+        ["html", {open: process.env.CI ? "never" : "always"}],
         ["github"]
     ],
     use: {
