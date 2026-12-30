@@ -41,7 +41,7 @@ test.describe('all products', () => {
         });
     });
 
-    test('Test Case #9: Search product', async ({page}) => {
+    test('Test Case #9: Search product', async () => {
         await test.step('Step 6: Enter product name in search input and click search button', async () => {
             await pageManager.productsPage.searchProduct('Dress');
         });

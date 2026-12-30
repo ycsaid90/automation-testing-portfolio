@@ -1,6 +1,4 @@
-import {test, expect} from '@playwright/test';
 import RegisterUser from './registerUser';
-import RandomData from "../helpers/randomData";
 import LoginPage from "../POM/login";
 import ContactUs from "./contactUs";
 import ProductsPage from "./products";
