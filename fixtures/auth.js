@@ -13,7 +13,7 @@ async function readApiResponse(response, action) {
 }
 
 export const test = base.extend({
-    // Creates a random user through the API (one request instead of the full UI flow) and deletes it afterwards.
+    // Creates a random user through the API and deletes it afterwards.
     signUp: async ({playwright, baseURL}, use) => {
         const request = await playwright.request.newContext({baseURL});
         const data = RandomData.getForm();
@@ -51,10 +51,10 @@ export const test = base.extend({
 
         await use(user);
 
-        // Some tests delete the account through the UI already; a "not found" answer here is expected then.
         await request
             .delete("/api/deleteAccount", {form: {email: user.email, password: user.password}})
-            .catch(() => {});
+            .catch(() => {
+            });
         await request.dispose();
     },
 });
